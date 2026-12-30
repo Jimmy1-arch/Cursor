@@ -1,0 +1,20 @@
+"""
+utils/logger.py
+
+Provides a standardized, thread-safe logging mechanism for all components in the app.
+"""
+
+import logging
+import sys
+
+def setup_logger(name="Cursor"):
+    logger = logging.getLogger(name)
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+        handler = logging.StreamHandler(sys.stdout)
+        formatter = logging.Formatter(
+            '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        )
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+    return logger
